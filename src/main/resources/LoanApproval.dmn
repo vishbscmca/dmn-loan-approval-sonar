@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions id="LoanApproval"
+             name="Loan Approval"
+             namespace="http://example.com/dmn/LoanApproval"
+             xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+             xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+             xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/">
+  <inputData id="Income-input" name="Income">
+    <variable name="Income" typeRef="number"/>
+  </inputData>
+
+  <inputData id="LoanAmount-input" name="LoanAmount">
+    <variable name="LoanAmount" typeRef="number"/>
+  </inputData>
+
+  <decision id="Decision" name="Decision">
+    <variable name="Decision" typeRef="string"/>
+    <decisionTable id="DecisionTable" hitPolicy="FIRST">
+      <input id="in1">
+        <inputExpression id="expr1" typeRef="number">
+          <text>Income</text>
+        </inputExpression>
+      </input>
+      <input id="in2">
+        <inputExpression id="expr2" typeRef="number">
+          <text>LoanAmount</text>
+        </inputExpression>
+      </input>
+
+      <output id="out1" name="Decision" typeRef="string"/>
+
+      <!-- Rules:
+           If Income >= LoanAmount -> Approved
+           Else -> Rejected
+      -->
+      <rule id="r1">
+        <inputEntry id="r1e1"><text><![CDATA[Income >= LoanAmount]]></text></inputEntry>
+        <inputEntry id="r1e2"><text><![CDATA[true]]></text></inputEntry>
+        <outputEntry id="r1o1"><text><![CDATA["Approved"]]> </text></outputEntry>
+      </rule>
+
+      <rule id="r2">
+        <inputEntry id="r2e1"><text><![CDATA[Income < LoanAmount]]></text></inputEntry>
+        <inputEntry id="r2e2"><text><![CDATA[true]]></text></inputEntry>
+        <outputEntry id="r2o1"><text><![CDATA["Rejected"]]> </text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>
